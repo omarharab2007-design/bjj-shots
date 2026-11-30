@@ -1,6 +1,9 @@
-# Google Drive → website, every hour: new reels in the shared Drive folder go onto the Highlights page
-# (and the home "Latest cuts"); videos deleted from the folder come off. Script: tools/drive-sync.mjs.
-# Secrets: DRIVE_FOLDER_ID (id at the end of the folder link) and DRIVE_API_KEY (Google Cloud API key, Drive API only).
+# Google Drive → website, every hour. The shared folder "BJJ Shots website" has two folders inside:
+#   Highlights (videos): reels for the Highlights page and the home "Latest cuts" (tools/drive-sync.mjs)
+#   Gallery (photos):    one folder per event, e.g. "2026-12-12 ACBJJ World Open, Dubai" (tools/drive-gallery.mjs)
+# Anything deleted in Drive comes off the site on the next run.
+# Secrets: DRIVE_FOLDER_ID (id at the end of the folder link) and DRIVE_SA_KEY (the service account's JSON key; the folder is
+# shared with that account's email as Viewer, so it stays private). DRIVE_API_KEY still works for an "Anyone with the link" folder.
 # The push uses GH_PAT so Hostinger's auto-deploy webhook fires like a normal push.
 name: Drive sync
 
@@ -19,15 +22,16 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - name: Check the Drive settings
         id: ready
         env:
           FOLDER: ${{ secrets.DRIVE_FOLDER_ID }}
+          SA: ${{ secrets.DRIVE_SA_KEY }}
           KEY: ${{ secrets.DRIVE_API_KEY }}
         run: |
-          if [ -z "$FOLDER" ] || [ -z "$KEY" ]; then echo "::notice::DRIVE_FOLDER_ID / DRIVE_API_KEY not set yet. Skipping."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$FOLDER" ] || { [ -z "$SA" ] && [ -z "$KEY" ]; }; then echo "::notice::DRIVE_FOLDER_ID / DRIVE_SA_KEY not set yet. Skipping."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/checkout@v4
         if: steps.ready.outputs.ok == 'true'
@@ -41,14 +45,23 @@ jobs:
 
       - name: Install ffmpeg
         if: steps.ready.outputs.ok == 'true'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
 
       - name: Pull new reels from Drive
         if: steps.ready.outputs.ok == 'true'
         env:
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          DRIVE_SA_KEY: ${{ secrets.DRIVE_SA_KEY }}
           DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}
         run: node tools/drive-sync.mjs
+
+      - name: Pull new photos from Drive
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          DRIVE_SA_KEY: ${{ secrets.DRIVE_SA_KEY }}
+          DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}
+        run: node tools/drive-gallery.mjs
 
       - name: Publish
         if: steps.ready.outputs.ok == 'true'
