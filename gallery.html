@@ -258,7 +258,8 @@ const toggle = id => { order = order.includes(id) ? order.filter(x => x !== id) 
 const orderText = () => {
   const groups = {};
   order.forEach(id => { const p = photoIndex[id]; (groups[p.ev.slug] ||= []).push(id); });
-  const lines = Object.entries(groups).map(([s, ids]) => `• ${bySlug[s].name} (${fmtDate(bySlug[s].date)}): ${ids.join(', ')}`);
+  // photos from the Drive gallery carry their file name, so the original is easy to find ("…-014 (IMG_0042.jpg)")
+  const lines = Object.entries(groups).map(([s, ids]) => `• ${bySlug[s].name} (${fmtDate(bySlug[s].date)}): ${ids.map(id => photoIndex[id].orig ? `${id} (${photoIndex[id].orig})` : id).join(', ')}`);
   const tot = price(order);
   return `Hi BJJ Shots, I'd like to buy ${order.length} photo${order.length > 1 ? 's' : ''}.\nOrder ${code}\n\n${lines.join('\n')}\n\n${tot ? `Total: ${cur} ${tot}\n` : ''}My name: \nDivision / belt: `;
 };
