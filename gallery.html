@@ -152,7 +152,7 @@ body.has-tray{padding-bottom:120px}
   <div class="slate mono"><span class="rec"><i></i>Gallery</span><span><b id="evN">–</b> events</span><span><b id="phN">–</b> photos</span><span>Full-resolution · No watermark</span></div>
   <h1 class="ph-title"><span class="l">Photo</span><br><span class="l"><em>gallery</em></span></h1>
   <div class="ph-sub">
-    <p>Find your competition, tap the frames you want and send us the order. You get the full-resolution photos, without the watermark, ready to post.</p>
+    <p id="galLead">Find your competition, tap the frames you want and send us the order. You get the full-resolution photos, without the watermark, ready to post.</p>
     <span class="mono" id="priceNote"></span>
   </div>
 </header>
@@ -160,7 +160,7 @@ body.has-tray{padding-bottom:120px}
 <div class="steps list-only" aria-label="How buying photos works">
   <div><b>1</b><strong>Find your event</strong><span>Every competition we shoot gets its own gallery.</span></div>
   <div><b>2</b><strong>Pick your frames</strong><span>Tap the circle on each photo you want. Your picks stay saved on this device.</span></div>
-  <div><b>3</b><strong>Order &amp; get them</strong><span>Send the order on WhatsApp or email and we deliver the full-res files.</span></div>
+  <div id="step3"><b>3</b><strong>Order &amp; get them</strong><span>Send the order on WhatsApp or email and we deliver the full-res files.</span></div>
 </div>
 
 <section id="events" class="list-only" aria-labelledby="evH">
@@ -180,7 +180,7 @@ body.has-tray{padding-bottom:120px}
   <h1 class="e-title" id="eTitle"></h1>
   <div class="e-bar mono">
     <span id="eMeta"></span>
-    <span class="r"><span><b id="eSel">0</b> picked here</span><button class="btn ghost small" id="eAll">Pick all</button></span>
+    <span class="r"><span><b id="eSel">0</b> picked here</span><button class="btn ghost small" id="eAll">Pick all</button><a class="btn small" id="ePay" target="_blank" rel="noopener" hidden>Pay &amp; get my photos →</a></span>
   </div>
   <div class="contact" id="contact"></div>
   <div class="e-help mono"><span>Previews are watermarked. Orders are delivered in full resolution.</span><span>Want a photo taken down? <a id="takedown" href="#">Tell us</a></span></div>
@@ -203,7 +203,7 @@ body.has-tray{padding-bottom:120px}
     <div class="sum"><b id="tCount">0 photos</b><span id="tPrice"></span></div>
     <button class="more" id="tMore" aria-expanded="false">Review</button>
     <div class="acts">
-      <a class="btn" id="tPay" target="_blank" rel="noopener" hidden>Pay now</a>
+      <a class="btn" id="tPay" target="_blank" rel="noopener" hidden>Pay &amp; get my photos →</a>
       <a class="btn" id="tWa" target="_blank" rel="noopener">Order on WhatsApp</a>
       <a class="btn ghost" id="tMail">Email</a>
     </div>
@@ -229,15 +229,24 @@ $('#evN').textContent = events.length;
 $('#phN').textContent = events.reduce((n, e) => n + e.count, 0);
 
 /* ---- pricing ---- */
-const price = n => {
+// per photo, and never more than the all-your-photos price for any one event
+const price = ids => {
   if (!CFG.photoPrice) return null;
-  const b = CFG.photoBundle;
-  if (b && n >= b.count) { const sets = Math.floor(n / b.count); return sets * b.price + (n - sets * b.count) * CFG.photoPrice; }
-  return n * CFG.photoPrice;
+  const per = {};
+  ids.forEach(id => { const s = photoIndex[id].ev.slug; per[s] = (per[s] || 0) + 1; });
+  return Object.values(per).reduce((t, k) => t + (CFG.photoAllEvent ? Math.min(k * CFG.photoPrice, CFG.photoAllEvent) : k * CFG.photoPrice), 0);
 };
 $('#priceNote').textContent = CFG.photoPrice
-  ? `${cur} ${CFG.photoPrice} per photo${CFG.photoBundle ? ` · ${CFG.photoBundle.count} for ${cur} ${CFG.photoBundle.price}` : ''}`
+  ? `From ${cur} ${CFG.photoPrice} per photo${CFG.photoAllEvent ? ` · All your photos from the event ${cur} ${CFG.photoAllEvent}` : ''}`
   : 'Prices confirmed with your order';
+
+/* ---- paying online: an event's own payUrl, else the site-wide link. With a link, the client's pay-online wording shows. ---- */
+const payLink = e => (e && e.payUrl) || CFG.photoCheckoutUrl || null;
+const withCode = url => /buy\.stripe\.com/.test(url) ? url + (url.includes('?') ? '&' : '?') + 'client_reference_id=' + code : url;
+if (events.some(e => payLink(e))) {
+  $('#galLead').textContent = 'Find your competition, pick the frames you want and pay online. You get the full-resolution photos, without the watermark, ready to post.';
+  $('#step3').innerHTML = '<b>3</b><strong>Pay &amp; get them</strong><span>Pay securely through the payment link and we send your full-res files straight to your inbox.</span>';
+}
 
 /* ---- the order (saved on this device) ---- */
 let order = store.get('bjj-order', []).filter(id => photoIndex[id]);
@@ -250,7 +259,7 @@ const orderText = () => {
   const groups = {};
   order.forEach(id => { const p = photoIndex[id]; (groups[p.ev.slug] ||= []).push(id); });
   const lines = Object.entries(groups).map(([s, ids]) => `• ${bySlug[s].name} (${fmtDate(bySlug[s].date)}): ${ids.join(', ')}`);
-  const tot = price(order.length);
+  const tot = price(order);
   return `Hi BJJ Shots, I'd like to buy ${order.length} photo${order.length > 1 ? 's' : ''}.\nOrder ${code}\n\n${lines.join('\n')}\n\n${tot ? `Total: ${cur} ${tot}\n` : ''}My name: \nDivision / belt: `;
 };
 function renderTray() {
@@ -261,18 +270,21 @@ function renderTray() {
   if (!n) { tray.classList.remove('open'); return; }
   $('#tThumbs').innerHTML = order.slice(-4).map(id => `<img src="${esc(photoIndex[id].thumb)}" alt="">`).join('');
   $('#tCount').textContent = `${n} photo${n > 1 ? 's' : ''} picked`;
-  const tot = price(n);
+  const tot = price(order);
   $('#tPrice').textContent = tot ? `${cur} ${tot} · full resolution, no watermark` : 'Price confirmed on WhatsApp · full resolution, no watermark';
   const txt = orderText();
   $('#tWa').href = wa(txt);
   $('#tMail').href = mail(`Photo order ${code}`, txt);
   const pay = $('#tPay');
-  if (CFG.photoCheckoutUrl) { pay.hidden = false; pay.href = CFG.photoCheckoutUrl + (CFG.photoCheckoutUrl.includes('?') ? '&' : '?') + 'client_reference_id=' + code; }
+  // one event in the order: its own link; picks from several events: the site-wide link (or none)
+  const evs = [...new Set(order.map(id => photoIndex[id].ev))];
+  const link = evs.length === 1 ? payLink(evs[0]) : CFG.photoCheckoutUrl;
+  pay.hidden = !link; if (link) pay.href = withCode(link);
   const groups = {};
   order.forEach(id => (groups[photoIndex[id].ev.slug] ||= []).push(id));
   $('#tList').innerHTML = Object.entries(groups).map(([s, ids]) => `<h4>${esc(bySlug[s].name)}</h4><ul>${ids.map(id =>
     `<li><img src="${esc(photoIndex[id].thumb)}" alt="">${esc(id)}<button data-rm="${esc(id)}" aria-label="Remove ${esc(id)}">×</button></li>`).join('')}</ul>`).join('')
-    + `<p class="code">Order code ${esc(code)}. ${CFG.photoCheckoutUrl ? 'If you pay online, keep this code: we use it to match your payment to your photos.' : 'It is included in your message.'} <button class="more" id="tClear">Clear order</button></p>`;
+    + `<p class="code">Order code ${esc(code)}. ${link ? 'If you pay online, keep this code: we use it to match your payment to your photos.' : 'It is included in your message.'} <button class="more" id="tClear">Clear order</button></p>`;
 }
 $('#tMore').addEventListener('click', () => { const o = tray.classList.toggle('open'); $('#tMore').setAttribute('aria-expanded', o); $('#tMore').textContent = o ? 'Hide' : 'Review'; });
 $('#tList').addEventListener('click', e => {
@@ -309,6 +321,7 @@ function openEvent(slug) {
   $('#eTitle').textContent = ev.name.replace(/^Sample:\s*/, '');
   $('#eMeta').innerHTML = `${esc(fmtDate(ev.date))}${ev.place ? ' · ' + esc(ev.place) : ''} · <b>${ev.count}</b> photos${ev.sample ? ' · Sample frames from our video coverage' : ''}`;
   $('#takedown').href = mail(`Take-down request: ${ev.name}`, 'Photo ID(s): \nReason: ');
+  const pl = payLink(ev); $('#ePay').hidden = !pl; if (pl) $('#ePay').href = withCode(pl);
   $('#contact').innerHTML = ev.photos.map((p, i) => `
     <div class="gph${p.w > p.h ? ' wide' : ''}" data-id="${esc(p.id)}">
       <div class="num"><span>${pad(i + 1, 3)}</span><span>▸${pad(i + 1, 3)}A</span></div>

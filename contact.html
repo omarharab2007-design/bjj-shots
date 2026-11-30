@@ -98,14 +98,14 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
     <div class="path a rv">
       <span class="mono">For athletes</span>
       <h2>Film my<br><em>matches</em></h2>
-      <p>Competing soon? Book us for your division and get your matches filmed and cut into highlights you can post.</p>
+      <p>Competing soon? Book us for your division and get your matches filmed and cut into highlights you can post, plus your photos from the day.</p>
       <div class="act" id="athleteAct"></div>
       <img class="bg" src="logo.png" alt="">
     </div>
     <div class="path b rv" style="transition-delay:.08s">
       <span class="mono">For organisers &amp; gyms</span>
       <h2>Cover my<br><em>event or gym</em></h2>
-      <p>Competitions, seminars, open mats and monthly gym content. Send a brief and we come back with dates and the rate card.</p>
+      <p>Competitions, seminars, open mats, monthly gym content, Instagram management and ads. Send a brief and we come back with dates and the rate card.</p>
       <div class="act"><a class="btn" href="#brief-sec" data-type="Competition / event coverage">Send a brief →</a><a class="btn ghost small" href="clients.html">See gym work</a></div>
     </div>
   </div>
@@ -119,7 +119,7 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
       <a class="line" id="dWa" target="_blank" rel="noopener"><span id="dWaL"></span> <small>WhatsApp ↗</small></a>
       <a class="line" id="dMail"><span id="dMailL"></span> <small>Email ↗</small></a>
       <a class="line" id="dIg" target="_blank" rel="noopener"><span id="dIgL"></span> <small>Instagram ↗</small></a>
-      <p class="where mono">Based in the UAE<br>Abu Dhabi · Dubai · Across the Gulf</p>
+      <p class="where mono">Based in the UAE<br>Dubai · Abu Dhabi · Across the Gulf</p>
     </div>
     <form class="brief" id="brief">
       <label class="f"><span class="mono">Name</span><input name="name" required autocomplete="name"></label>
@@ -160,7 +160,7 @@ $('#dIg').href = ig; $('#dIgL').textContent = '@' + CFG.instagram;
 /* athlete booking: the payment link when it exists, a brief until then */
 $('#athleteAct').innerHTML = CFG.bookingUrl
   ? `<a class="btn" href="${esc(CFG.bookingUrl)}" target="_blank" rel="noopener">${esc(CFG.bookingLabel || 'Book & pay')} ↗</a><a class="btn ghost small" href="#brief-sec" data-type="Film my matches (athlete)">Ask first</a>`
-  : `<a class="btn" href="#brief-sec" data-type="Film my matches (athlete)">Request a spot →</a><span class="soon">Online booking &amp; payment opens soon. Until then, send your division and we hold your spot.</span>`;
+  : `<a class="btn" href="#brief-sec" data-type="Film my matches (athlete)">Request a spot →</a><span class="soon">Send your division and we hold your spot. Photos from every event we shoot can be bought online in the <a href="gallery.html">gallery</a>.</span>`;
 
 const form = $('#brief');
 const setType = v => { const r = $$('input[name=type]', form).find(x => x.value === v); if (r) { r.checked = true; sync(); } };
