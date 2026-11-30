@@ -1,57 +1,28 @@
 #!/usr/bin/env node
 // Google Drive → Competition Highlights. Runs in GitHub Actions (.github/workflows/drive.yml) every hour.
-// The client drops his reels into one shared Google Drive folder ("Anyone with the link can view").
+// The client drops his reels into the "Highlights (videos)" folder of the shared Drive folder (layout and auth: drive-lib.mjs).
 // For each new video it makes the 720 px video, the 6 s silent preview loop and the poster in media/drive/,
 // and puts it at the top of data/highlights.json. A video deleted from the folder leaves the site on the next run.
 //
 // File names drive the card:  "Wallace.mp4" → title Wallace, tag Gi.
 //   Put nogi / kids / juniors anywhere in the name for the tag: "Isa juniors.mp4" → "Gi · Juniors", "Pouya nogi.mov" → "No-Gi".
 //   An Instagram link can't go in a file name, so cards from Drive have no "watch on Instagram" link.
-// Env: DRIVE_FOLDER_ID (the id at the end of the folder's link), DRIVE_API_KEY (Google Cloud API key, Drive API only). Never printed.
-// Test without Drive: DRIVE_FIXTURE=/path/to/folder of local videos.
+// Env: DRIVE_FOLDER_ID + DRIVE_SA_KEY (or DRIVE_API_KEY), see drive-lib.mjs. Never printed.
+// Test without Drive: DRIVE_FIXTURE=/path/to/folder laid out like the Drive folder.
 // Options: --keep 40 (highlights kept on the page in total), --dry (no writes)
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ready, list, layout, download, clean } from './drive-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? (process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true) : d; };
 const KEEP = +arg('keep', 40), DRY = !!arg('dry', false);
-const FOLDER = process.env.DRIVE_FOLDER_ID, KEY = process.env.DRIVE_API_KEY, FIXTURE = process.env.DRIVE_FIXTURE;
 const MAX_BYTES = 2 * 1024 ** 3;
-if (!FIXTURE && (!FOLDER || !KEY)) { console.error('Set DRIVE_FOLDER_ID and DRIVE_API_KEY (GitHub: Settings → Secrets → Actions).'); process.exit(1); }
-
-const clean = s => String(s).replace(KEY || '\u0000', '***');
-const API = 'https://www.googleapis.com/drive/v3/files';
-
-async function listDrive() {
-  if (FIXTURE) {
-    return fs.readdirSync(FIXTURE).filter(n => /\.(mp4|mov|m4v|webm)$/i.test(n)).map(n => {
-      const st = fs.statSync(path.join(FIXTURE, n));
-      return { id: 'fx' + Buffer.from(n).toString('hex').slice(0, 16), name: n, createdTime: st.mtime.toISOString(), size: String(st.size), local: path.join(FIXTURE, n) };
-    });
-  }
-  const files = []; let page = '';
-  do {
-    const q = encodeURIComponent(`'${FOLDER}' in parents and trashed = false and mimeType contains 'video/'`);
-    const r = await fetch(`${API}?q=${q}&fields=nextPageToken,files(id,name,createdTime,size)&pageSize=200&key=${KEY}${page ? '&pageToken=' + page : ''}`);
-    const body = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(`Drive ${r.status}: ${clean(body?.error?.message || r.statusText)}. Is the folder shared as "Anyone with the link"?`);
-    files.push(...(body.files || [])); page = body.nextPageToken || '';
-  } while (page);
-  return files;
-}
-
-async function download(f, to) {
-  if (f.local) { fs.copyFileSync(f.local, to); return; }
-  const r = await fetch(`${API}/${f.id}?alt=media&acknowledgeAbuse=true&key=${KEY}`);
-  if (!r.ok) throw new Error(`Drive download ${r.status} for "${f.name}"`);
-  const out = fs.createWriteStream(to);
-  for await (const chunk of r.body) if (!out.write(chunk)) await new Promise(res => out.once('drain', res));
-  await new Promise((res, rej) => out.end(err => err ? rej(err) : res()));
-}
+if (!ready()) process.exit(1);
+const listDrive = async () => list((await layout()).videos, { mime: 'video/' });
 
 function cardFrom(name) {
   const base = name.replace(/\.[^.]+$/, '');

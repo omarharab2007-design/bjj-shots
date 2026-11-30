@@ -3,7 +3,8 @@
 # commits and pushes. Pages redeploys in about a minute.
 #   tools/publish.sh "Add AJP Abu Dhabi gallery"
 # Once the Instagram sync runs (.github/workflows/instagram.yml), GitHub owns data/highlights.json, data/instagram.json
-# and media/ig/ (the Drive sync owns data/highlights.json and media/drive/): this script pulls them down into the local copy first and never overwrites them.
+# and media/ig/ (the Drive sync owns data/highlights.json and media/drive/, and the Drive gallery sync data/gallery.json and media/gallery/):
+# this script pulls them down into the local copy first and never overwrites them.
 set -e
 cd "${0:A:h}/.."
 MSG="${1:-Update site}"
@@ -23,6 +24,14 @@ elif grep -q '"source": "drive"' deploy/data/highlights.json 2>/dev/null; then
   cp deploy/data/highlights.json data/
   rsync -a --delete deploy/media/drive/ media/drive/
   echo "Pulled the latest Drive sync into the local copy."
+fi
+if grep -q '"source": "drive"' deploy/data/gallery.json 2>/dev/null; then
+  # the Drive gallery sync (tools/drive-gallery.mjs) owns the photo gallery: add photos in Drive, not with add-event.mjs
+  SYNCED+=(--exclude 'data/gallery.json' --exclude 'media/gallery')
+  mkdir -p media/gallery
+  cp deploy/data/gallery.json data/
+  rsync -a --delete deploy/media/gallery/ media/gallery/
+  echo "Pulled the latest Drive gallery into the local copy."
 fi
 rsync -a --delete \
   --exclude '.git' --exclude '.nojekyll' \

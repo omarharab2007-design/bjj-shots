@@ -221,7 +221,7 @@ $('#askWa').href = wa('Hi BJJ Shots, I am looking for my photos from: ');
 
 let data;
 try { data = await json('data/gallery.json'); } catch { $('#evs').innerHTML = '<p class="empty">The gallery could not load. Please try again in a moment.</p>'; return; }
-const events = data.events || [];
+const events = (data.events || []).filter(e => e.photos && e.photos.length); // an event folder with no photos yet stays hidden
 const bySlug = Object.fromEntries(events.map(e => [e.slug, e]));
 const photoIndex = {};
 events.forEach(e => e.photos.forEach((p, i) => photoIndex[p.id] = { ...p, ev: e, i }));
