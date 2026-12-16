@@ -4,17 +4,6 @@
  "note": "Newest first. The Instagram sync rewrites this file; to add one by hand, put a new item at the top.",
  "items": [
   {
-   "id": "dyeghyqxoz8qg",
-   "driveId": "1SZZ0LLssKypEKiMj65kHYEGhyqXoz8qG",
-   "title": "Sync test",
-   "tag": "Gi",
-   "date": "2026-12-16",
-   "video": "media/drive/dyeghyqxoz8qg.mp4",
-   "loop": "media/drive/dyeghyqxoz8qg-loop.mp4",
-   "poster": "media/drive/dyeghyqxoz8qg.jpg",
-   "permalink": null
-  },
-  {
    "id": "r05",
    "title": "Wallace",
    "tag": "Gi",
