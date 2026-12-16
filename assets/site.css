@@ -5,8 +5,9 @@
 :root{
   --ink:#0A0A0A; --ink2:#141414; --line:#272727; --paper:#EDEDED; --mute:#8A8A8A; --soft:#C9C9C9;
   --accent:#FFFFFF; --on-accent:#0A0A0A; --tone:#A1A1A1; --edge:#6F6F6F;
-  --display:'Anton',Impact,sans-serif; --serif:'Instrument Serif',Georgia,serif;
-  --body:'Inter Tight',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace; --marker:'Permanent Marker',cursive;
+  /* the client's hand-drawn logo sets the type (2026-12-16): tall angular capitals for headings, a readable hand for the rest */
+  --display:'Just Another Hand','Patrick Hand',cursive; --serif:'Patrick Hand',cursive;
+  --body:'Patrick Hand',system-ui,sans-serif; --mono:'Patrick Hand',ui-monospace,monospace; --marker:'Permanent Marker',cursive;
   --rail:56px; --gut:6vw; --ease:cubic-bezier(.2,.8,.1,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
