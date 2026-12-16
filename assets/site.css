@@ -29,7 +29,7 @@ img,video{display:block;max-width:100%}
   animation:grain 1s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
 .rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:60;border-right:1px solid rgba(237,237,237,.12);background:rgba(10,10,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0}
-.rail .mark{width:34px;height:34px}
+.rail .mark{width:34px;height:34px;object-fit:contain}
 .rail .vert{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;color:var(--mute)}
 .rail .meter{width:2px;height:120px;background:rgba(237,237,237,.15);position:relative;overflow:hidden}
 .rail .meter i{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--accent);transform-origin:top;transform:scaleY(0)}
@@ -141,7 +141,7 @@ section{position:relative}
 .endband a.big:hover{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
 .endband a.big:hover span:last-child{transform:translate(10px,-10px) rotate(-8deg)}
 footer{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:end;padding:10vh var(--gut) 30px;color:var(--mute)}
-footer img{width:82px;height:82px}
+footer img{width:82px;height:82px;object-fit:contain}
 footer .soc{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
 footer .soc a{font-family:var(--display);font-size:18px;color:var(--paper);letter-spacing:.04em;text-transform:uppercase}
 footer .soc a:hover{color:var(--mute)}

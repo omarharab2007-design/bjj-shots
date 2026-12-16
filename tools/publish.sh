@@ -15,14 +15,14 @@ if grep -q '"source": "instagram"' deploy/data/highlights.json 2>/dev/null; then
   SYNCED=(--exclude 'data/highlights.json' --exclude 'data/instagram.json' --exclude 'media/ig')
   mkdir -p media/ig
   cp deploy/data/highlights.json deploy/data/instagram.json data/
-  rsync -a --delete deploy/media/ig/ media/ig/
+  mkdir -p deploy/media/ig; rsync -a --delete deploy/media/ig/ media/ig/
   echo "Pulled the latest Instagram sync into the local copy."
 elif grep -q '"source": "drive"' deploy/data/highlights.json 2>/dev/null; then
   # the Drive sync (.github/workflows/drive.yml) owns the highlights list and media/drive/
   SYNCED=(--exclude 'data/highlights.json' --exclude 'media/drive')
   mkdir -p media/drive
   cp deploy/data/highlights.json data/
-  rsync -a --delete deploy/media/drive/ media/drive/
+  mkdir -p deploy/media/drive; rsync -a --delete deploy/media/drive/ media/drive/
   echo "Pulled the latest Drive sync into the local copy."
 fi
 if grep -q '"source": "drive"' deploy/data/gallery.json 2>/dev/null; then
@@ -30,7 +30,7 @@ if grep -q '"source": "drive"' deploy/data/gallery.json 2>/dev/null; then
   SYNCED+=(--exclude 'data/gallery.json' --exclude 'media/gallery')
   mkdir -p media/gallery
   cp deploy/data/gallery.json data/
-  rsync -a --delete deploy/media/gallery/ media/gallery/
+  mkdir -p deploy/media/gallery; rsync -a --delete deploy/media/gallery/ media/gallery/
   echo "Pulled the latest Drive gallery into the local copy."
 fi
 rsync -a --delete \

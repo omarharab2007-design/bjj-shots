@@ -50,7 +50,7 @@ const main = $('main');
 if (main && !main.id) main.id = 'main';
 main?.insertAdjacentHTML('beforeend', `
 <footer>
-  <img src="logo.png" alt="BJJ Shots, est. 2026">
+  <img src="logo.png" alt="BJJ Shots logo">
   <div class="soc">
     <a href="${ig}" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.tiktok.com/@${CFG.tiktok}" target="_blank" rel="noopener">TikTok</a>
