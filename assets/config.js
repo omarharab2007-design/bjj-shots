@@ -1,6 +1,7 @@
 /* BJJ Shots: the settings the client will change. Edit here, not in the pages. */
 window.BJJ_CONFIG = {
-  email: 'info@bjjshots.net',
+  // the address is joined here when the page runs, so spam bots reading the files can't pick it up
+  email: ['info', 'bjjshots.net'].join('@'),
   whatsapp: '971585477521',          // digits only, used for wa.me links
   whatsappLabel: '+971 58 547 7521',
   instagram: 'bjj__shots',
@@ -11,10 +12,14 @@ window.BJJ_CONFIG = {
   // Text ("500+") is shown as written; a plain number (557) is replaced by the live Instagram count once the sync runs.
   stats: { views: '7M+', posts: '500+', followers: '5,800+' },   // the client's copy brief, 2026-11-29
 
-  // Booking page: paste the payment link for competition bookings here when it exists
-  // (Stripe Payment Link, Ziina, PayPal...). While it is null the page asks for a brief instead.
-  bookingUrl: null,
-  bookingLabel: 'Book & pay for competition coverage',
+  // Athlete competition packages (the client's prices, 2026-12-17), shown on the booking page.
+  // Paste each package's payment link (Stripe Payment Link) into its payUrl: the button then says "Book & pay".
+  // While payUrl is null the button opens the brief with that package picked.
+  athletePackages: [
+    { name: 'Match',    price: 700,  includes: 'Full match coverage and a highlight video', payUrl: null },
+    { name: 'Podium',   price: 800,  includes: 'Full match coverage, highlight video, interview and podium photo', payUrl: null },
+    { name: 'Same day', price: 1000, includes: 'Everything in Podium, with your highlight video posted the same day', payUrl: null },
+  ],
 
   // Photo gallery prices. While photoPrice is null the gallery says "Prices confirmed with your order".
   // photoPrice: per photo ("From AED 35 per photo"). photoAllEvent: one price for all of a buyer's photos from one event.

@@ -36,6 +36,13 @@
 .path.a .btn{background:var(--on-accent);color:var(--paper)}
 .path.a .btn.ghost{background:transparent;border-color:var(--on-accent);color:var(--on-accent)}
 .path.a .btn.ghost:hover{background:var(--on-accent);color:var(--paper)}
+.pkgs{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid rgba(0,0,0,.16)}
+.pkgs li{display:grid;grid-template-columns:100px 1fr auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.16)}
+.pkgs .pr{font-family:var(--display);font-size:46px;line-height:.9;white-space:nowrap}
+.pkgs .pr small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;margin-right:4px;vertical-align:.9em}
+.pkgs .nm{display:block;font-family:var(--display);font-size:24px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.pkgs .inc{display:block;font-size:15px;line-height:1.3;margin-top:3px;opacity:.85}
+.pkgs .btn{min-height:44px;white-space:nowrap}
 .path .soon{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.9;max-width:300px}
 .path img.bg{position:absolute;right:-6%;bottom:-12%;width:46%;z-index:-1;opacity:.16;filter:grayscale(1);pointer-events:none}
 .path.a img.bg{filter:invert(1);opacity:.09}
@@ -52,6 +59,7 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
 .brief label.f{display:flex;flex-direction:column;gap:8px}
 .brief .full{grid-column:1/-1}
 .brief .mono{color:var(--mute)}
+.brief select{font:inherit;font-size:17px;color:var(--paper);background:var(--ink);border:0;border-bottom:1px solid #3A3A3A;padding:10px 0;outline:none;border-radius:0;width:100%}
 .brief input:not([type=radio]),.brief textarea{font:inherit;font-size:17px;color:var(--paper);background:transparent;border:0;border-bottom:1px solid #3A3A3A;padding:10px 0;outline:none;border-radius:0;transition:border-color .3s;width:100%}
 .brief textarea{min-height:110px;resize:vertical}
 .brief input:focus,.brief textarea:focus{border-color:var(--accent)}
@@ -67,6 +75,9 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
 .formnote{grid-column:1/-1;color:var(--mute);font-size:13px;margin-top:-10px}
 
 @media (max-width:760px){
+  .pkgs li{grid-template-columns:84px 1fr;gap:6px 14px}
+  .pkgs .pr{font-size:40px}
+  .pkgs .btn{grid-column:1/-1;justify-self:start;margin-top:8px}
   #top{padding:13vh var(--gut) 0}
   .knock h1{font-size:22vw}
   .lede p{font-size:26px}
@@ -99,8 +110,9 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
     <div class="path a rv">
       <span class="mono">For athletes</span>
       <h2>Film my<br><em>matches</em></h2>
-      <p>Competing soon? Book us for your division and get your matches filmed and cut into highlights you can post, plus your photos from the day.</p>
-      <div class="act" id="athleteAct"></div>
+      <p>Competing soon? Pick a package, send your division and we hold your spot.</p>
+      <ul class="pkgs" id="pkgs" aria-label="Athlete packages"></ul>
+      <div class="act"><span class="soon">Photos from every event we shoot can be bought online in the <a href="gallery.html">gallery</a>.</span></div>
       <img class="bg" src="logo.png" alt="">
     </div>
     <div class="path b rv" style="transition-delay:.08s">
@@ -137,6 +149,7 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
       <label class="f"><span class="mono">Date</span><input name="date" placeholder="e.g. 14 March"></label>
       <label class="f only-athlete"><span class="mono">Division &amp; belt</span><input name="division" placeholder="e.g. Adult male, blue, -76 kg"></label>
       <label class="f only-athlete"><span class="mono">Team / academy</span><input name="team"></label>
+      <label class="f full only-athlete"><span class="mono">Package</span><select name="pkg" id="pkgSel"></select></label>
       <label class="f full"><span class="mono">Message</span><textarea name="msg"></textarea></label>
       <div class="sends">
         <button class="btn" type="submit" value="wa">Send on WhatsApp <span>→</span></button>
@@ -158,10 +171,14 @@ $('#dWa').href = wa(); $('#dWaL').textContent = CFG.whatsappLabel;
 $('#dMail').href = 'mailto:' + CFG.email; $('#dMailL').textContent = CFG.email;
 $('#dIg').href = ig; $('#dIgL').textContent = '@' + CFG.instagram;
 
-/* athlete booking: the payment link when it exists, a brief until then */
-$('#athleteAct').innerHTML = CFG.bookingUrl
-  ? `<a class="btn" href="${esc(CFG.bookingUrl)}" target="_blank" rel="noopener">${esc(CFG.bookingLabel || 'Book & pay')} ↗</a><a class="btn ghost small" href="#brief-sec" data-type="Film my matches (athlete)">Ask first</a>`
-  : `<a class="btn" href="#brief-sec" data-type="Film my matches (athlete)">Request a spot →</a><span class="soon">Send your division and we hold your spot. Photos from every event we shoot can be bought online in the <a href="gallery.html">gallery</a>.</span>`;
+/* athlete packages: each one pays online when its link exists, opens the brief with it picked until then */
+const cur = CFG.currency || 'AED', pk = CFG.athletePackages || [];
+const pkLabel = p => `${p.name}: ${cur} ${p.price}`;
+$('#pkgs').innerHTML = pk.map(p => `<li><span class="pr"><small>${esc(cur)}</small>${esc(String(p.price))}</span><span><span class="nm">${esc(p.name)}</span><span class="inc">${esc(p.includes)}</span></span>${p.payUrl
+  ? `<a class="btn small" href="${esc(p.payUrl)}" target="_blank" rel="noopener">Book &amp; pay ↗</a>`
+  : `<a class="btn small" href="#brief-sec" data-type="Film my matches (athlete)" data-pkg="${esc(pkLabel(p))}">Book ${esc(p.name)} →</a>`}</li>`).join('');
+$('#pkgSel').innerHTML = pk.map(p => `<option>${esc(pkLabel(p))}</option>`).join('') + '<option>Not sure yet</option>';
+document.addEventListener('click', e => { const a = e.target.closest('[data-pkg]'); if (a) $('#pkgSel').value = a.dataset.pkg; });
 
 const form = $('#brief');
 const setType = v => { const r = $$('input[name=type]', form).find(x => x.value === v); if (r) { r.checked = true; sync(); } };
@@ -176,7 +193,7 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(form), via = e.submitter?.value || 'wa', ath = f.get('type').startsWith('Film my matches');
   const L = [`Name: ${f.get('name')}`, `Contact: ${f.get('reach')}`, `Shoot: ${f.get('type')}`, `Event or gym: ${f.get('event') || '-'}`, `Date: ${f.get('date') || '-'}`];
-  if (ath) L.push(`Division: ${f.get('division') || '-'}`, `Team: ${f.get('team') || '-'}`);
+  if (ath) L.push(`Package: ${f.get('pkg') || '-'}`, `Division: ${f.get('division') || '-'}`, `Team: ${f.get('team') || '-'}`);
   const body = `${L.join('\n')}\n\n${f.get('msg') || ''}`.trim();
   if (via === 'mail') location.href = mail(`${f.get('type')}: ${f.get('event') || f.get('name')}`, body);
   else window.open(wa(`Hi BJJ Shots, here's my brief:\n\n${body}`), '_blank', 'noopener');
