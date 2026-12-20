@@ -18,7 +18,7 @@ window.BJJ_CONFIG = {
   athletePackages: [
     { name: 'Match',    price: 700,  includes: 'Full match coverage and a highlight video', payUrl: null },
     { name: 'Podium',   price: 800,  includes: 'Full match coverage, highlight video, interview and podium photo', payUrl: null },
-    { name: 'Same day', price: 1000, includes: 'Everything in Podium, with your highlight video posted the same day', payUrl: null },
+    { name: 'Same day', price: 1000, includes: 'Full match coverage, highlight video, podium photo and interview, posted the same day', payUrl: null },
   ],
 
   // Photo gallery prices. While photoPrice is null the gallery says "Prices confirmed with your order".

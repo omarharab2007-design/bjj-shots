@@ -8,15 +8,13 @@
 <meta property="og:image" content="media/reels/r01.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/matmark.css">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 #top{padding:18vh var(--gut) 0}
 .knock{position:relative;overflow:hidden;border-radius:12px;isolation:isolate;background:#000}
 .knock video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:grayscale(1) contrast(1.2) brightness(1.1)}
-.knock h1{position:relative;z-index:1;background:var(--ink);color:#fff;mix-blend-mode:multiply;font-family:var(--display);font-weight:400;font-size:clamp(90px,19vw,340px);line-height:.9;text-transform:uppercase;letter-spacing:.01em;padding:.16em 0 .04em;text-align:center;white-space:nowrap}
+.knock h1{position:relative;z-index:1;background:var(--ink);color:#fff;mix-blend-mode:multiply;font-family:var(--display);font-weight:400;font-size:clamp(64px,13.5vw,250px);line-height:.9;text-transform:uppercase;letter-spacing:0;padding:.14em 0 .06em;text-align:center;white-space:nowrap}
 .lede{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:5vh;flex-wrap:wrap}
 .lede p{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3vw,46px);line-height:1.05;max-width:720px}
 
@@ -86,7 +84,7 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
   .pkgs .pr{font-size:40px}
   .pkgs .btn{grid-column:1/-1;justify-self:start;margin-top:8px}
   #top{padding:13vh var(--gut) 0}
-  .knock h1{font-size:22vw}
+  .knock h1{font-size:15vw}
   .lede p{font-size:26px}
   #paths{padding:7vh var(--gut) 2vh}
   .paths{grid-template-columns:1fr}
@@ -119,13 +117,12 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
       <h2>Film my<br><em>matches</em></h2>
       <p>Competing soon? Pick a package, send your division and we hold your spot.</p>
       <ul class="pkgs" id="pkgs" aria-label="Athlete packages"></ul>
-      <div class="act"><span class="soon">Photos from every event we shoot can be bought online in the <a href="gallery.html">gallery</a>.</span></div>
       <img class="bg" src="logo.png" alt="">
     </div>
     <div class="path b rv" style="transition-delay:.08s">
       <span class="mono">For organisers &amp; gyms</span>
       <h2>Cover my<br><em>event or gym</em></h2>
-      <p>Competitions, seminars, open mats, monthly gym content, Instagram management and ads. Send a brief and we come back with dates and the rate card.</p>
+      <p>Competitions, seminars, monthly gym content, Instagram management and ads. Send over a brief to book a consultation.</p>
       <div class="act"><a class="btn" href="#brief-sec" data-type="Competition / event coverage">Send a brief →</a><a class="btn ghost small" href="clients.html">See gym work</a></div>
     </div>
   </div>
@@ -215,13 +212,13 @@ function drawCap() {
   for (let i = 0; i < 6; i++) { g.strokeStyle = `rgba(0,0,0,${r(.15, .35)})`; g.lineWidth = r(1, 3); g.beginPath(); g.moveTo(r(0, W), r(0, H)); g.bezierCurveTo(r(0, W), r(0, H), r(0, W), r(0, H), r(0, W), r(0, H)); g.stroke(); }
   [...capCode].forEach((ch, i) => {
     g.save(); g.translate(40 + i * 64 + r(-6, 6), H / 2 + r(-8, 8)); g.rotate(r(-.45, .45));
-    g.font = `${Math.round(r(96, 112))}px 'Just Another Hand', 'Patrick Hand', cursive`; g.fillStyle = g.strokeStyle = '#111'; g.lineWidth = 3; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `${Math.round(r(96, 112))}px 'Matmark', sans-serif`; g.fillStyle = g.strokeStyle = '#111'; g.lineWidth = 3; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(ch, 0, 8); g.strokeText(ch, 0, 8); g.restore();
   });
   for (let i = 0; i < 140; i++) { g.fillStyle = `rgba(0,0,0,${r(.1, .4)})`; g.fillRect(r(0, W), r(0, H), 2, 2); }
   $('#capIn').value = '';
 }
-(document.fonts ? document.fonts.load("60px 'Just Another Hand'") : Promise.resolve()).finally(drawCap);
+(document.fonts ? document.fonts.load("60px Matmark") : Promise.resolve()).finally(drawCap);
 $('#capNew').addEventListener('click', () => { drawCap(); $('#capIn').focus(); });
 $('#capIn').addEventListener('input', () => { $('#capErr').textContent = ''; });
 
