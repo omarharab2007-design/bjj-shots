@@ -15,7 +15,7 @@ const page = document.body.dataset.page || 'home';
 const PAGES = [
   ['home', './', 'Home'],
   ['highlights', 'highlights.html', 'Highlights'],
-  ['gallery', 'gallery.html', 'Gallery'],
+  ['events', CFG.eventsUrl || 'https://fluxpodium.com/events/', 'Events', true],
   ['clients', 'clients.html', 'Clients'],
   ['contact', 'contact.html', 'Book'],
 ];
@@ -37,13 +37,13 @@ document.body.insertAdjacentHTML('afterbegin', `
 </aside>
 <nav class="nav" aria-label="Main">
   <a class="brand" href="./" aria-label="BJJ Shots home"><img src="logo.png" alt="" width="800" height="710"></a>
-  <div class="links">${PAGES.slice(1, 4).map(p => `<a href="${p[1]}"${cur(p[0])}>${p[2]}</a>`).join('')}</div>
+  <div class="links">${PAGES.slice(1, 4).map(p => `<a href="${p[1]}"${cur(p[0])}${p[3] ? ' target="_blank" rel="noopener"' : ''}>${p[2]}${p[3] ? ' ↗' : ''}</a>`).join('')}</div>
   <a class="cta" href="contact.html"${cur('contact')}><b></b>Book a shoot</a>
   <button class="burger" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i></button>
 </nav>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top"><img class="menu-logo" src="logo.png" alt="BJJ Shots" width="800" height="710"><button class="x">Close ×</button></div>
-  <nav>${PAGES.map((p, i) => `<a href="${p[1]}"${cur(p[0])}><small>0${i + 1}</small>${p[2]}</a>`).join('')}</nav>
+  <nav>${PAGES.map((p, i) => `<a href="${p[1]}"${cur(p[0])}${p[3] ? ' target="_blank" rel="noopener"' : ''}><small>0${i + 1}</small>${p[2]}${p[3] ? ' ↗' : ''}</a>`).join('')}</nav>
   <div class="foot mono"><a href="${wa()}" target="_blank" rel="noopener">WhatsApp ${esc(CFG.whatsappLabel)}</a><a href="mailto:${CFG.email}">${CFG.email}</a><a href="${ig}" target="_blank" rel="noopener">@${CFG.instagram}</a></div>
 </div>`);
 const main = $('main');

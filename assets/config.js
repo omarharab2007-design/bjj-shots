@@ -16,9 +16,9 @@ window.BJJ_CONFIG = {
   // Paste each package's payment link (Stripe Payment Link) into its payUrl: the button then says "Book & pay".
   // While payUrl is null the button opens the brief with that package picked.
   athletePackages: [
-    { name: 'Match',    price: 700,  includes: 'Full match coverage and a highlight video', payUrl: null },
-    { name: 'Podium',   price: 800,  includes: 'Full match coverage, highlight video, interview and podium photo', payUrl: null },
-    { name: 'Same day', price: 1000, includes: 'Full match coverage, highlight video, podium photo and interview, posted the same day', payUrl: null },
+    { name: 'Match',    price: 700,  includes: 'Full match coverage and a highlight video', payUrl: 'https://buy.stripe.com/eVq6oA4hh6mO1KS1XF0oM01' },
+    { name: 'Podium',   price: 800,  includes: 'Full match coverage, highlight video, interview and podium photo', payUrl: 'https://buy.stripe.com/00wdR25ll7qS75c7hZ0oM02' },
+    { name: 'Same day', price: 1000, includes: 'Full match coverage, highlight video, podium photo and interview, posted the same day', payUrl: 'https://buy.stripe.com/00weV65llfXoahodGn0oM03' },
   ],
 
   // Photo gallery prices. While photoPrice is null the gallery says "Prices confirmed with your order".
@@ -30,4 +30,7 @@ window.BJJ_CONFIG = {
   // As soon as a link exists the gallery shows "Pay & get my photos" and the client's pay-online wording;
   // until then visitors order on WhatsApp or by email.
   photoCheckoutUrl: null,
+
+  // The photo gallery was replaced by this events page (the client, 2026-12-21): the menu's Events link and the home page's Events door open it.
+  eventsUrl: 'https://fluxpodium.com/events/',
 };
