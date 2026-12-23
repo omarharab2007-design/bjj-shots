@@ -33,6 +33,11 @@ if grep -q '"source": "drive"' deploy/data/gallery.json 2>/dev/null; then
   mkdir -p deploy/media/gallery; rsync -a --delete deploy/media/gallery/ media/gallery/
   echo "Pulled the latest Drive gallery into the local copy."
 fi
+if [[ -f deploy/data/events.json ]]; then
+  # the Events sync (.github/workflows/events.yml, tools/events-sync.mjs) owns data/events.json
+  SYNCED+=(--exclude 'data/events.json')
+  cp deploy/data/events.json data/
+fi
 rsync -a --delete \
   --exclude '.git' --exclude '.nojekyll' \
   --exclude 'deploy' --exclude 'raw' --exclude 'urls.txt' --exclude 'encode.sh' \

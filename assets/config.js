@@ -10,7 +10,7 @@ window.BJJ_CONFIG = {
 
   // The home page numbers: the hero's reach line, the scoreboard (views + posts roll up) and the follower line under it.
   // Text ("500+") is shown as written; a plain number (557) is replaced by the live Instagram count once the sync runs.
-  stats: { views: '7M+', posts: '500+', followers: '5,800+' },   // the client's copy brief, 2026-11-29
+  stats: { views: '10M+', posts: '600+', followers: '5,800+' },   // the client, 2026-12-23 (was 7M+ / 500+)
 
   // Athlete competition packages (the client's prices, 2026-12-17), shown on the booking page.
   // Paste each package's payment link (Stripe Payment Link) into its payUrl: the button then says "Book & pay".
@@ -31,6 +31,6 @@ window.BJJ_CONFIG = {
   // until then visitors order on WhatsApp or by email.
   photoCheckoutUrl: null,
 
-  // The photo gallery was replaced by this events page (the client, 2026-12-21): the menu's Events link and the home page's Events door open it.
-  eventsUrl: 'https://fluxpodium.com/events/',
+  // Events: events.html, our own list (in place of fluxpodium.com/events, the client 2026-12-23), from data/events.json,
+  // which tools/events-sync.mjs refreshes every 6 hours from the UAEJJF (KBMZ), AJP and Smoothcomp calendars.
 };

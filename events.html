@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming Events | BJJ Shots</title>
+<meta name="description" content="Upcoming Jiu-Jitsu competitions in the UAE: KBMZ, UAEJJF, AJP and more. Pick your event and book BJJ Shots to film your matches.">
+<meta property="og:image" content="media/reels/r01.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/matmark.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* the client's own events list (in place of fluxpodium.com/events): data/events.json, written every 6 hours by tools/events-sync.mjs */
+#cal{padding:4vh var(--gut) 12vh}
+.cal-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:5vh}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters button{padding:11px 18px;border:1px solid #3A3A3A;border-radius:999px;font-size:14px;transition:all .25s;min-height:44px}
+.filters button:hover{border-color:var(--paper)}
+.filters button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.filters button sup{font-family:var(--mono);font-size:9px;margin-left:4px;color:var(--mute)}
+.filters button[aria-pressed=true] sup{color:var(--ink)}
+.month{margin-top:6vh}
+.month:first-child{margin-top:0}
+.month h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:400;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ev{display:grid;grid-template-columns:150px 1fr auto;gap:28px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.ev:hover{background:rgba(255,255,255,.03)}
+.ev .d{font-family:var(--display);font-size:46px;line-height:.9;white-space:nowrap}
+.ev .d small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mute);margin-top:8px}
+.ev .org{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ev .org b{color:var(--paper);font-weight:500;border:1px solid var(--paper);border-radius:999px;padding:3px 9px;margin-right:10px}
+.ev h4{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.2vw,32px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em;margin:10px 0 6px}
+.ev .where{color:var(--soft);font-size:15px}
+.ev .act{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.ev .act .btn{white-space:nowrap}
+.ev.note{grid-template-columns:150px 1fr;border-bottom-style:dashed}
+.ev.note .d{font-size:30px;color:var(--mute)}
+.ev.note p{color:var(--soft);font-size:15px;max-width:620px;margin-top:6px}
+.empty{padding:40px 0;color:var(--soft)}
+.cal-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:6vh;color:var(--mute)}
+.cal-foot a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .ev,.ev.note{grid-template-columns:1fr;gap:12px;padding:22px 0}
+  .ev .d{font-size:36px}
+  .ev .d small{display:inline;margin:0 0 0 10px}
+  .ev .act{justify-content:flex-start}
+  .ev .act .btn{flex:1 1 auto;justify-content:center}
+}
+</style>
+</head>
+<body data-page="events">
+<main>
+
+<header class="ph-head">
+  <div class="slate mono"><span class="rec"><i></i>Events</span><span>Updated <b id="upd">today</b></span><span><b id="cnt">–</b> upcoming</span><span>Calendars <b>UAEJJF · AJP · Smoothcomp</b></span></div>
+  <h1 class="ph-title"><span class="l">Upcoming</span><br><span class="l"><em>events</em></span></h1>
+  <div class="ph-sub">
+    <p>Pick your competition and book coverage around your matches. The list follows the UAEJJF, AJP and Smoothcomp calendars and refreshes on its own every few hours.</p>
+    <a class="btn ghost small" href="contact.html#paths">See the packages →</a>
+  </div>
+</header>
+
+<section id="cal" aria-labelledby="calH">
+  <div class="kicker mono"><b>(01)</b> <span id="calH">The calendar</span></div>
+  <div class="cal-head">
+    <h2 class="h-big">Pick your<br><em>event</em></h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter events by organiser"></div>
+  </div>
+  <div id="list" aria-live="polite"><p class="empty">Loading the calendar…</p></div>
+  <div class="cal-foot mono"><span>Packages from AED 700 · <a href="contact.html#paths">Book &amp; pay</a></span><span>Your event not here? <a href="contact.html?type=event#brief-sec">Send a brief</a></span></div>
+</section>
+
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+const { $, $$, esc, watch, json } = BJJ;
+watch();
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ymd = s => { const [y, m, d] = s.split('-').map(Number); return { y, m: m - 1, d }; };
+const days = e => { const a = ymd(e.start), b = ymd(e.end || e.start);
+  return a.m === b.m && a.y === b.y ? (a.d === b.d ? `${a.d}` : `${a.d}–${b.d}`) : `${a.d} ${M[a.m]}–${b.d} ${M[b.m]}`; };
+const nice = s => { const { y, m, d } = ymd(s); return `${d} ${M[m]} ${y}`; };
+const group = o => ['KBMZ', 'AJP', 'UAEJJF'].includes(o) ? o : 'Other';
+
+let data = { events: [] };
+try { data = await json('data/events.json'); } catch { $('#list').innerHTML = '<p class="empty">The calendar could not load. Refresh the page, or <a href="contact.html?type=event#brief-sec" style="text-decoration:underline">send us your event</a>.</p>'; return; }
+const today = new Date().toISOString().slice(0, 10);
+const evs = (data.events || []).filter(e => (e.end || e.start) >= today);
+$('#cnt').textContent = evs.length;
+if (data.syncedAt) $('#upd').textContent = nice(data.syncedAt.slice(0, 10));
+
+const F = [['all', 'All'], ['KBMZ', 'KBMZ'], ['AJP', 'AJP'], ['UAEJJF', 'UAEJJF'], ['Other', 'Other']];
+const count = k => k === 'all' ? evs.length : evs.filter(e => group(e.organiser) === k).length;
+$('#filters').innerHTML = F.filter(f => f[0] !== 'Other' || count('Other')).map(f => `<button data-f="${f[0]}" aria-pressed="${f[0] === 'all'}">${f[1]}<sup>${count(f[0])}</sup></button>`).join('');
+
+// KBMZ and UAEJJF post their season a few weeks ahead: until the dates are out, a note holds their place
+const notes = {
+  KBMZ: ['KBMZ', 'Khaled bin Mohamed bin Zayed Championship', 'The next KBMZ rounds (Gi and No-Gi) appear here as soon as the UAEJJF publishes their dates.'],
+  UAEJJF: ['UAEJJF', 'UAE Jiu-Jitsu Federation', 'New federation events appear here as soon as the UAEJJF publishes them.'],
+};
+const note = k => `<div class="ev note"><span class="d">Soon</span><div><span class="org"><b>${esc(notes[k][0])}</b>Dates to be announced</span><h4>${esc(notes[k][1])}</h4><p>${esc(notes[k][2])}</p></div></div>`;
+
+const row = e => {
+  const { y, m } = ymd(e.start);
+  const book = `contact.html?type=athlete&event=${encodeURIComponent(e.title)}&date=${encodeURIComponent(nice(e.start))}#brief-sec`;
+  return `<article class="ev">
+    <span class="d">${esc(days(e))}<small>${M[m]} ${y}</small></span>
+    <div><span class="org"><b>${esc(e.organiser)}</b>${esc(e.style)}</span><h4>${esc(e.title)}</h4><span class="where">${esc(e.city)}, UAE</span></div>
+    <div class="act"><a class="btn small" href="${book}">Book coverage →</a><a class="btn ghost small" href="${esc(e.url)}" target="_blank" rel="noopener">Event page ↗</a></div>
+  </article>`;
+};
+
+function render(f) {
+  const list = evs.filter(e => f === 'all' || group(e.organiser) === f);
+  const months = [];
+  list.forEach(e => { const { y, m } = ymd(e.start), k = `${y}-${m}`; let g = months.find(x => x.k === k); if (!g) months.push(g = { k, label: `${MONTH[m]} ${y}`, evs: [] }); g.evs.push(e); });
+  const missing = ['KBMZ', 'UAEJJF'].filter(k => (f === 'all' || f === k) && !count(k));
+  const top = missing.length ? `<div class="month"><h3>Coming soon</h3>${missing.map(note).join('')}</div>` : '';
+  $('#list').innerHTML = top + months.map(g => `<div class="month"><h3>${g.label}</h3>${g.evs.map(row).join('')}</div>`).join('')
+    || (top ? '' : '<p class="empty">No events in this list right now.</p>');
+}
+render('all');
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render(b.dataset.f);
+});
+})();
+</script>
+</body>
+</html>

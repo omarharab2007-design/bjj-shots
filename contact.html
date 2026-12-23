@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a Shoot | BJJ Shots</title>
-<meta name="description" content="Book BJJ Shots to film your matches, your competition or your gym. Send a brief on WhatsApp or email, anywhere in the UAE and the Gulf.">
+<meta name="description" content="Book BJJ Shots to film your matches, your competition or your gym. Send a brief on WhatsApp or email, anywhere in the UAE.">
 <meta property="og:image" content="media/reels/r01.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -106,7 +106,7 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
   </div>
   <div class="lede">
     <p>Tell us the event, the date and the mats. We'll bring the cameras.</p>
-    <span class="mono" style="color:var(--mute)">UAE · Across the Gulf</span>
+    <span class="mono" style="color:var(--mute)">UAE · Dubai · Abu Dhabi</span>
   </div>
 </section>
 
@@ -136,7 +136,7 @@ form.brief{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
       <a class="line" id="dWa" target="_blank" rel="noopener"><span id="dWaL"></span> <small>WhatsApp ↗</small></a>
       <a class="line" id="dMail"><span id="dMailL"></span> <small>Email ↗</small></a>
       <a class="line" id="dIg" target="_blank" rel="noopener"><span id="dIgL"></span> <small>Instagram ↗</small></a>
-      <p class="where mono">Based in the UAE<br>Dubai · Abu Dhabi · Across the Gulf</p>
+      <p class="where mono">Based in the UAE<br>Dubai · Abu Dhabi · Across the UAE</p>
     </div>
     <form class="brief" id="brief">
       <label class="f"><span class="mono">Name</span><input name="name" required autocomplete="name"></label>
@@ -199,6 +199,10 @@ const sync = () => form.classList.toggle('athlete', form.type.value.startsWith('
 form.addEventListener('change', sync);
 document.addEventListener('click', e => { const a = e.target.closest('[data-type]'); if (a) setType(a.dataset.type); });
 const q = new URLSearchParams(location.search).get('type');
+// from events.html: the event and its date come filled in
+const qs = new URLSearchParams(location.search);
+if (qs.get('event')) form.event.value = qs.get('event').slice(0, 160);
+if (qs.get('date')) form.date.value = qs.get('date').slice(0, 40);
 if (q === 'gym') setType('Gym content package'); else if (q === 'athlete') setType('Film my matches (athlete)'); else if (q === 'event') setType('Competition / event coverage');
 sync();
 

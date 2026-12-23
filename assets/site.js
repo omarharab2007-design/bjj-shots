@@ -15,7 +15,7 @@ const page = document.body.dataset.page || 'home';
 const PAGES = [
   ['home', './', 'Home'],
   ['highlights', 'highlights.html', 'Highlights'],
-  ['events', CFG.eventsUrl || 'https://fluxpodium.com/events/', 'Events', true],
+  ['events', 'events.html', 'Events'],
   ['clients', 'clients.html', 'Clients'],
   ['contact', 'contact.html', 'Book'],
 ];
@@ -30,7 +30,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 <div class="grain" aria-hidden="true"></div>
 <aside class="rail" aria-hidden="true">
   <img class="mark" src="logo.png" alt="">
-  <span class="vert mono">Capturing Jiu-Jitsu in the Gulf</span>
+  <span class="vert mono">Capturing Jiu-Jitsu</span>
   <div class="meter"><i id="meter"></i></div>
   <span class="vert mono fr" id="frame">FR 0001</span>
   <span class="vert mono">Est 2026</span>
