@@ -29,20 +29,19 @@ document.body.insertAdjacentHTML('afterbegin', `
 <a class="skip" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
 <aside class="rail" aria-hidden="true">
-  <img class="mark" src="logo.png" alt="">
   <span class="vert mono">Capturing Jiu-Jitsu</span>
   <div class="meter"><i id="meter"></i></div>
   <span class="vert mono fr" id="frame">FR 0001</span>
   <span class="vert mono">Est 2026</span>
 </aside>
 <nav class="nav" aria-label="Main">
-  <a class="brand" href="./" aria-label="BJJ Shots home"><img src="logo.png" alt="" width="800" height="710"></a>
+  <a class="brand" href="./" aria-label="BJJ Shots home"><img src="logo-wide.png" alt="" width="1238" height="491"></a>
   <div class="links">${PAGES.slice(1, 4).map(p => `<a href="${p[1]}"${cur(p[0])}${p[3] ? ' target="_blank" rel="noopener"' : ''}>${p[2]}${p[3] ? ' ↗' : ''}</a>`).join('')}</div>
   <a class="cta" href="contact.html"${cur('contact')}><b></b>Book a shoot</a>
   <button class="burger" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i></button>
 </nav>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="top"><img class="menu-logo" src="logo.png" alt="BJJ Shots" width="800" height="710"><button class="x">Close ×</button></div>
+  <div class="top"><img class="menu-logo" src="logo-wide.png" alt="BJJ Shots" width="1238" height="491"><button class="x">Close ×</button></div>
   <nav>${PAGES.map((p, i) => `<a href="${p[1]}"${cur(p[0])}${p[3] ? ' target="_blank" rel="noopener"' : ''}><small>0${i + 1}</small>${p[2]}${p[3] ? ' ↗' : ''}</a>`).join('')}</nav>
   <div class="foot mono"><a href="${wa()}" target="_blank" rel="noopener">WhatsApp ${esc(CFG.whatsappLabel)}</a><a href="mailto:${CFG.email}">${CFG.email}</a><a href="${ig}" target="_blank" rel="noopener">@${CFG.instagram}</a></div>
 </div>`);
@@ -50,7 +49,7 @@ const main = $('main');
 if (main && !main.id) main.id = 'main';
 main?.insertAdjacentHTML('beforeend', `
 <footer>
-  <img src="logo.png" alt="BJJ Shots logo">
+  <img src="logo-wide.png" alt="BJJ Shots logo" width="1238" height="491">
   <div class="soc">
     <a href="${ig}" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.tiktok.com/@${CFG.tiktok}" target="_blank" rel="noopener">TikTok</a>
