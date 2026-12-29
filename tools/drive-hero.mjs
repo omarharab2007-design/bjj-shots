@@ -15,7 +15,7 @@ const duration = f => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 
 export async function syncHero(ROOT, { dry = false } = {}) {
   const { home } = await layout();
   if (!home) return false;
-  const vids = (await list(home, { mime: 'video/' })).sort((a, b) => b.modifiedTime.localeCompare(a.modifiedTime));
+  const vids = (await list(home, { mime: 'video/' })).sort((a, b) => b.createdTime.localeCompare(a.createdTime)) // upload time: Drive can keep a file's own edit date;
   if (!vids.length) return false;
   const f = vids[0];
   const stateFile = path.join(ROOT, 'data/hero.json');
