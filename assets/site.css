@@ -145,7 +145,7 @@ section{position:relative}
 .endband a.big:hover{color:transparent;-webkit-text-stroke:1.5px var(--paper)}
 .endband a.big:hover span:last-child{transform:translate(10px,-10px) rotate(-8deg)}
 footer{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:end;padding:10vh var(--gut) 30px;color:var(--mute)}
-footer img{width:180px;height:auto}
+footer img{width:230px;height:auto}
 footer .soc{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
 footer .soc a{font-family:var(--display);font-size:18px;color:var(--paper);letter-spacing:.04em;text-transform:uppercase}
 footer .soc a:hover{color:var(--mute)}
