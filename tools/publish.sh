@@ -33,6 +33,13 @@ if grep -q '"source": "drive"' deploy/data/gallery.json 2>/dev/null; then
   mkdir -p deploy/media/gallery; rsync -a --delete deploy/media/gallery/ media/gallery/
   echo "Pulled the latest Drive gallery into the local copy."
 fi
+if [[ -f deploy/data/hero.json ]]; then
+  # the client changed the home video from Drive (tools/drive-hero.mjs): GitHub owns the hero files now
+  SYNCED+=(--exclude 'data/hero.json' --exclude 'media/hero-wide.mp4' --exclude 'media/hero-tall.mp4' --exclude 'media/hero-wide.jpg' --exclude 'media/hero-tall.jpg')
+  cp deploy/data/hero.json data/
+  cp deploy/media/hero-wide.mp4 deploy/media/hero-tall.mp4 deploy/media/hero-wide.jpg deploy/media/hero-tall.jpg media/
+  echo "Pulled the client's home video from Drive into the local copy."
+fi
 if [[ -f deploy/data/events.json ]]; then
   # the Events sync (.github/workflows/events.yml, tools/events-sync.mjs) owns data/events.json
   SYNCED+=(--exclude 'data/events.json')

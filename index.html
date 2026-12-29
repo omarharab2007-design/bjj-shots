@@ -6,7 +6,7 @@
 <title>BJJ Shots | Jiu-Jitsu Media in the UAE</title>
 <meta name="description" content="BJJ Shots films and photographs Jiu-Jitsu across the UAE: competition highlights, event coverage and content for gyms and academies.">
 <meta property="og:title" content="BJJ Shots | Jiu-Jitsu Media in the UAE">
-<meta property="og:description" content="Competition highlights, event photo galleries and gym content across the UAE.">
+<meta property="og:description" content="Competition highlights, event coverage and gym content across the UAE.">
 <meta property="og:image" content="media/hero-wide.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -239,7 +239,7 @@
 <section id="hero">
   <div class="pin">
     <div class="hero-media" id="heroMedia">
-      <img class="poster" src="media/hero-wide.jpg" alt="Athletes celebrating their wins on the competition mats">
+      <img class="poster" src="media/hero-wide.jpg" alt="BJJ Shots competition film">
       <video class="wide" muted loop playsinline autoplay preload="auto"></video>
       <div class="shade"></div>
     </div>
@@ -291,7 +291,7 @@
   <div class="kicker mono"><b>(02)</b> Pick your door</div>
   <div class="doors-head">
     <h2 class="h-big">Four ways<br><em>onto the mat</em></h2>
-    <p>Watch the latest cuts, find your photos from the weekend, see what we make for gyms, or book us for your next event.</p>
+    <p>Watch the latest cuts, find your next competition, see what we make for gyms, or book us for your event.</p>
   </div>
   <div class="doors">
     <a class="door rv" href="highlights.html">
@@ -358,7 +358,7 @@
   <div class="kicker mono"><b>(05)</b> Filmed at</div>
   <div class="band" id="band1" aria-hidden="true"></div>
   <div class="band out" id="band2" aria-hidden="true"></div>
-  <p class="sr">ADCC, IBJJF, Abu Dhabi World Pro, Quintet, AJP Tour, UAE Jiu-Jitsu Federation, KBMBZ Championship</p>
+  <p class="sr">ADCC, IBJJF, Abu Dhabi World Pro, Quintet, AJP Tour, ACBJJ, UAE Jiu-Jitsu Federation, KBMBZ Championship</p>
 </section>
 
 <!-- 7. BOOK -->
@@ -443,7 +443,7 @@ const maniParts = $$('.w, .pill', mani);
 watch();
 
 /* ---- filmed-at bands ---- */
-const EV = ['ADCC', 'IBJJF', 'Abu Dhabi World Pro', 'Quintet', 'AJP Tour', 'UAE Jiu-Jitsu Federation', 'KBMBZ Championship'];
+const EV = ['ADCC', 'IBJJF', 'Abu Dhabi World Pro', 'Quintet', 'AJP Tour', 'ACBJJ', 'UAE Jiu-Jitsu Federation', 'KBMBZ Championship'];
 const band1 = $('#band1'), band2 = $('#band2');
 band1.innerHTML = band2.innerHTML = Array.from({ length: 3 }, () => EV.map(e => `<span>${e}<i>✦</i></span>`).join('')).join('');
 

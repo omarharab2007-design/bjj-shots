@@ -21,16 +21,6 @@ window.BJJ_CONFIG = {
     { name: 'Same day', price: 1000, includes: 'Full match coverage, highlight video, podium photo and interview, posted the same day', payUrl: 'https://buy.stripe.com/00weV65llfXoahodGn0oM03' },
   ],
 
-  // Photo gallery prices. While photoPrice is null the gallery says "Prices confirmed with your order".
-  // photoPrice: per photo ("From AED 35 per photo"). photoAllEvent: one price for all of a buyer's photos from one event.
-  currency: 'AED',
-  photoPrice: null,
-  photoAllEvent: null,
-  // The payment link. Each event in data/gallery.json can have its own "payUrl"; this one is used for events without it.
-  // As soon as a link exists the gallery shows "Pay & get my photos" and the client's pay-online wording;
-  // until then visitors order on WhatsApp or by email.
-  photoCheckoutUrl: null,
-
   // Events: events.html, our own list (in place of fluxpodium.com/events, the client 2026-12-23), from data/events.json,
   // which tools/events-sync.mjs refreshes every 6 hours from the UAEJJF (KBMZ), AJP and Smoothcomp calendars.
 };

@@ -3,6 +3,7 @@
 // One private Drive folder holds everything:
 //   BJJ Shots website/                 ← DRIVE_FOLDER_ID points here
 //     Highlights (videos)/             ← reels for the Highlights page
+//     Home page video/                 ← the newest video in here becomes the home page background (drive-hero.mjs)
 //     Gallery (photos)/
 //       2026-12-12 ACBJJ World Open, Dubai/   ← one folder per event: date, name, place
 //         IMG_0001.jpg …                      ← the full-resolution photos (they never go online)
@@ -87,9 +88,10 @@ export async function list(folderId, { folders = false, mime = '' } = {}) {
 // the two working folders inside the main one
 export async function layout() {
   const subs = await list(FIXTURE || FOLDER, { folders: true });
-  const videos = subs.find(f => /highlight|video|reel/i.test(f.name));
-  const photos = subs.find(f => /gallery|photo/i.test(f.name));
-  return { videos: videos ? videos.folderId : (FIXTURE || FOLDER), photos: photos ? photos.folderId : null };
+  const home = subs.find(f => /home|hero/i.test(f.name));
+  const videos = subs.find(f => f !== home && /highlight|video|reel/i.test(f.name));
+  const photos = subs.find(f => f !== home && /gallery|photo/i.test(f.name));
+  return { videos: videos ? videos.folderId : (FIXTURE || FOLDER), photos: photos ? photos.folderId : null, home: home ? home.folderId : null };
 }
 
 export async function download(f, to) {

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Google Drive → Competition Highlights. Runs in GitHub Actions (.github/workflows/drive.yml) every hour.
 // The client drops his reels into the "Highlights (videos)" folder of the shared Drive folder (layout and auth: drive-lib.mjs).
+// It also updates the home page background from the "Home page video" folder (drive-hero.mjs).
 // For each new video it makes the 720 px video, the 6 s silent preview loop and the poster in media/drive/,
 // and puts it at the top of data/highlights.json. A video deleted from the folder leaves the site on the next run.
 //
@@ -16,12 +17,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ready, list, layout, download, clean } from './drive-lib.mjs';
+import { syncHero } from './drive-hero.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > -1 ? (process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true) : d; };
 const KEEP = +arg('keep', 40), DRY = !!arg('dry', false);
 const MAX_BYTES = 2 * 1024 ** 3;
 if (!ready()) process.exit(1);
+// the home page video first: the highlights part below can end the run early
+try { await syncHero(ROOT, { dry: DRY }); } catch (e) { console.log(`Home video skipped: ${clean(e.message)}`); }
 const listDrive = async () => list((await layout()).videos, { mime: 'video/' });
 
 function cardFrom(name) {
